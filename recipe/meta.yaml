@@ -1,4 +1,4 @@
-{% set version = "1.12.0" %}
+{% set version = "1.12.2" %}
 
 package:
   name: jupyter-releaser
@@ -6,7 +6,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/j/jupyter-releaser/jupyter_releaser-{{ version }}.tar.gz
-  sha256: e957dbf3b8c37d8251113b842350f82b4edb544a511b09ce031b6b44dab71879
+  sha256: 28b815d421fe61c5a9140a57a6f5db80066ce7557d8b71141573498ec9753843
 
 build:
   number: 0
@@ -21,23 +21,30 @@ requirements:
     - python {{ python_min }}
     - hatchling >=1.11
   run:
+    - check-wheel-contents
     - click <8.2.0
     - fastcore <2
     - ghapi <=1.0.4
     - github-activity >=1.1.6,<2
-    - pipx
+    - hatch
     - importlib_resources
     - jsonschema >=4.0.0
     - mdformat
-    - packaging
+    - packaging >=24.2
     - pkginfo
     - pypi-attestations >=0.0.30,<0.1
     - pypiserver ==2.3.2
     - python >={{ python_min }}
+    - python-build
     - requests
     - requests-cache
     - sigstore >=4.5,<5
+    - tbump
     - toml ~=0.10
+    - twine >=7
+    # validate-pyproject[all], with packaging >=24.2 above
+    - validate-pyproject
+    - trove-classifiers >=2021.10.20
 
 test:
   imports:
@@ -45,6 +52,12 @@ test:
     - jupyter_releaser.actions
   commands:
     - jupyter-releaser --help
+    - python -m build --help
+    - python -m check_wheel_contents --help
+    - python -m hatch --help
+    - python -m tbump --help
+    - python -m twine --help
+    - python -m validate_pyproject --help
   requires:
     - pip
     - python {{ python_min }}
